@@ -42,6 +42,11 @@ const RISK_PATTERNS = [
     label: 'Controle de outro serviço/processo do sistema',
     re: /\b(sc\.exe\s+(stop|delete)|Stop-Service\b|taskkill\s+\/f|schtasks\s+\/create)/i,
   },
+  {
+    id: 'cors-wildcard',
+    label: 'Nova API aberta para qualquer origem (CORS "*") — provável endpoint público novo, revisar exposição',
+    re: /Access-Control-Allow-Origin['"]?\s*[:,]\s*['"]\*['"]/,
+  },
 ];
 
 function checkLine(content) {
